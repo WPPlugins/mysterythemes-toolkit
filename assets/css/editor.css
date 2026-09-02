@@ -1,0 +1,69 @@
+.mt-toolkit-post-meta,
+.mt-toolkit-content-info,
+.mt-toolkit-post-navigation {
+	min-height: 24px;
+}
+
+/* MysteryThemes Toolkit Inserter Styling */
+.block-editor-block-types-list__item[data-id^="mysterythemes-toolkit/"] .block-editor-block-types-list__item-icon,
+.block-editor-block-card[data-id^="mysterythemes-toolkit/"] .block-editor-block-card__icon {
+	color: #3a83f7;
+	fill: #3a83f7;
+}
+
+.block-editor-block-types-list__item[data-id^="mysterythemes-toolkit/"]:hover,
+.block-editor-block-types-list__item[data-id^="mysterythemes-toolkit/"]:focus {
+	border-color: #3a83f7;
+	box-shadow: 0 0 0 1px #3a83f7;
+}
+
+/* Inspector Controls Horizontal TabPanel Styling */
+.mt-toolkit-inspector-tabs .components-tab-panel__tabs {
+	display: flex;
+	border-bottom: 1px solid #e0e0e0;
+	margin-bottom: 0;
+	background: #fcfcfc;
+}
+
+.mt-toolkit-inspector-tabs .components-tab-panel__tabs-item {
+	flex: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 10px 12px;
+	font-size: 13px;
+	font-weight: 500;
+	color: #50575e;
+	border: none;
+	border-bottom: 2px solid transparent;
+	background: transparent;
+	cursor: pointer;
+	transition: all 0.15s ease-in-out;
+}
+
+.mt-toolkit-inspector-tabs .components-tab-panel__tabs-item:hover {
+	color: #3a83f7;
+	background: rgba(58, 131, 247, 0.04);
+}
+
+.mt-toolkit-inspector-tabs .components-tab-panel__tabs-item.is-active {
+	color: #3a83f7;
+	border-bottom-color: #3a83f7;
+	background: #ffffff;
+	font-weight: 600;
+}
+
+.mt-toolkit-inspector-tabs .components-tab-panel__tab-content {
+	padding-top: 4px;
+}
+
+/* Prevent link click-through navigation in editor preview */
+.block-editor-block-list__block[data-type^="mysterythemes-toolkit/"] a,
+.block-editor-block-list__layout[data-type^="mysterythemes-toolkit/"] a,
+.mt-toolkit-post-navigation a,
+.mt-toolkit-post-meta a,
+.mt-toolkit-content-info a {
+	pointer-events: none !important;
+	cursor: default !important;
+}

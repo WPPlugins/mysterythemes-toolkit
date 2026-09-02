@@ -1,0 +1,43 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mysterythemes-toolkit/content-info",
+	"version": "1.0.0",
+	"title": "MT: Content Info",
+	"category": "mysterythemes-toolkit",
+	"icon": "info",
+	"description": "Display post statistics such as reading time, word count, date, modified date, and author.",
+	"keywords": ["content", "info", "reading", "words", "stats"],
+	"textdomain": "mysterythemes-toolkit",
+	"editorScript": "mysterythemes-toolkit-blocks",
+	"style": "file:../../assets/css/blocks.css",
+	"editorStyle": "file:../../assets/css/editor.css",
+	"render": "file:./render.php",
+	"usesContext": ["postId", "postType"],
+	"attributes": {
+		"showReadingTime": { "type": "boolean", "default": true },
+		"showWordCount": { "type": "boolean", "default": true },
+		"showDate": { "type": "boolean", "default": false },
+		"showModifiedDate": { "type": "boolean", "default": false },
+		"showAuthor": { "type": "boolean", "default": false },
+		"wordsPerMinute": { "type": "integer", "default": 200 },
+		"itemOrder": { "type": "string", "default": "readingTime,wordCount,date,modifiedDate,author" },
+		"layout": { "type": "string", "default": "inline" },
+		"itemSpacing": { "type": "integer", "default": 12 },
+		"iconSize": { "type": "integer", "default": 14 },
+		"fontSize": { "type": "integer", "default": 14 },
+		"textColor": { "type": "string", "default": "" },
+		"accentColor": { "type": "string", "default": "#3a83f7" },
+		"backgroundColor": { "type": "string", "default": "" },
+		"borderColor": { "type": "string", "default": "" },
+		"borderWidth": { "type": "integer", "default": 1 },
+		"borderRadius": { "type": "integer", "default": 6 },
+		"padding": { "type": "string", "default": "" },
+		"margin": { "type": "string", "default": "" },
+		"alignment": { "type": "string", "default": "left" }
+	},
+	"supports": {
+		"html": false,
+		"spacing": { "margin": true, "padding": true }
+	}
+}

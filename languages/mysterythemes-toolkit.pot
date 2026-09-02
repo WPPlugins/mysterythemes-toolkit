@@ -1,0 +1,387 @@
+# Copyright (C) 2026 Mystery Themes
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: MysteryThemes Toolkit 1.0.0\n"
+"Report-Msgid-Bugs-To: https://mysterythemes.com/\n"
+"POT-Creation-Date: 2026-08-25 16:05+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
+"Last-Translator: Mystery Themes <info@mysterythemes.com>\n"
+"Language-Team: Mystery Themes <info@mysterythemes.com>\n"
+"X-Generator: MysteryThemes Toolkit\n"
+"X-Domain: mysterythemes-toolkit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: mysterythemes-toolkit.php:112
+msgid "MysteryThemes Toolkit"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://mysterythemes.com/"
+msgstr ""
+
+#. Description of the plugin
+msgid "Common Gutenberg blocks and reusable content tools for MysteryThemes themes and any WordPress theme."
+msgstr ""
+
+#. Author of the plugin
+msgid "Mystery Themes"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://mysterythemes.com/"
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgid "MT: Post Meta"
+msgstr ""
+
+#: blocks/post-meta/block.json
+msgid "Display selected post metadata such as author, date, categories, comments, and reading time."
+msgstr ""
+
+#: blocks/post-meta/render.php:40
+msgid "Author"
+msgstr ""
+
+#: blocks/post-meta/render.php:51
+#: blocks/content-info/render.php:52
+#, php-format
+msgid "Updated on %s"
+msgstr ""
+
+#: blocks/post-meta/render.php:58
+#: blocks/post-navigation/render.php:73
+msgid "Category"
+msgstr ""
+
+#: blocks/post-meta/render.php:65
+#, php-format
+msgid "%d Comment"
+msgid_plural "%d Comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: blocks/content-info/block.json
+msgid "MT: Content Info"
+msgstr ""
+
+#: blocks/content-info/block.json
+msgid "Display post statistics such as reading time, word count, date, modified date, and author."
+msgstr ""
+
+#: blocks/content-info/render.php:41
+#, php-format
+msgid "%d min read"
+msgid_plural "%d mins read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: blocks/content-info/render.php:44
+#, php-format
+msgid "%d word"
+msgid_plural "%d words"
+msgstr[0] ""
+msgstr[1] ""
+
+#: blocks/post-navigation/block.json
+msgid "MT: Post Navigation"
+msgstr ""
+
+#: blocks/post-navigation/block.json
+msgid "Display links to the previous and next posts with optional featured image, title, date, and category."
+msgstr ""
+
+#: blocks/post-navigation/render.php:40
+msgid "&laquo; Previous Post"
+msgstr ""
+
+#: blocks/post-navigation/render.php:40
+msgid "Next Post &raquo;"
+msgstr ""
+
+#: blocks/post-navigation/render.php:48
+msgid "Sample Previous Post Title"
+msgstr ""
+
+#: blocks/post-navigation/render.php:48
+msgid "Sample Next Post Title"
+msgstr ""
+
+#: blocks/post-navigation/render.php:109
+msgid "Post Navigation"
+msgstr ""
+
+#: assets/js/blocks.js:64
+msgid "Visual Styles"
+msgstr ""
+
+#: assets/js/blocks.js:148
+#: assets/js/blocks.js:246
+#: assets/js/blocks.js:342
+msgid "Content"
+msgstr ""
+
+#: assets/js/blocks.js:154
+#: assets/js/blocks.js:252
+#: assets/js/blocks.js:348
+msgid "Design"
+msgstr ""
+
+#: assets/js/blocks.js:152
+msgid "Reset to Default"
+msgstr ""
+
+#: assets/js/blocks.js:66
+msgid "Font Size (px)"
+msgstr ""
+
+#: assets/js/blocks.js:74
+msgid "Text Color"
+msgstr ""
+
+#: assets/js/blocks.js:80
+msgid "Accent Color"
+msgstr ""
+
+#: assets/js/blocks.js:180
+msgid "Default: #3a83f7"
+msgstr ""
+
+#: assets/js/blocks.js:83
+msgid "Toolkit Accent"
+msgstr ""
+
+#: assets/js/blocks.js:84
+msgid "Black"
+msgstr ""
+
+#: assets/js/blocks.js:85
+msgid "White"
+msgstr ""
+
+#: assets/js/blocks.js:86
+msgid "Dark Gray"
+msgstr ""
+
+#: assets/js/blocks.js:87
+msgid "Light Gray"
+msgstr ""
+
+#: assets/js/blocks.js:93
+msgid "Background Color"
+msgstr ""
+
+#: assets/js/blocks.js:99
+msgid "Border Color"
+msgstr ""
+
+#: assets/js/blocks.js:105
+msgid "Border Width (px)"
+msgstr ""
+
+#: assets/js/blocks.js:113
+msgid "Border Radius (px)"
+msgstr ""
+
+#: assets/js/blocks.js:121
+msgid "Padding"
+msgstr ""
+
+#: assets/js/blocks.js:224
+msgid "e.g., 0.75rem 1rem or 12px"
+msgstr ""
+
+#: assets/js/blocks.js:127
+msgid "Margin"
+msgstr ""
+
+#: assets/js/blocks.js:230
+msgid "e.g., 1rem 0 or 15px"
+msgstr ""
+
+#: assets/js/blocks.js:133
+msgid "Alignment"
+msgstr ""
+
+#: assets/js/blocks.js:136
+msgid "Left"
+msgstr ""
+
+#: assets/js/blocks.js:137
+msgid "Center"
+msgstr ""
+
+#: assets/js/blocks.js:138
+msgid "Right"
+msgstr ""
+
+#: assets/js/blocks.js:305
+msgid "Content Settings"
+msgstr ""
+
+#: assets/js/blocks.js:307
+msgid "Show Author"
+msgstr ""
+
+#: assets/js/blocks.js:312
+msgid "Show Date"
+msgstr ""
+
+#: assets/js/blocks.js:317
+msgid "Show Modified Date"
+msgstr ""
+
+#: assets/js/blocks.js:322
+msgid "Show Categories"
+msgstr ""
+
+#: assets/js/blocks.js:327
+msgid "Show Comments"
+msgstr ""
+
+#: assets/js/blocks.js:332
+msgid "Show Icons"
+msgstr ""
+
+#: assets/js/blocks.js:348
+msgid "Item Order"
+msgstr ""
+
+#: assets/js/blocks.js:349
+msgid "e.g., author,date,comments"
+msgstr ""
+
+#: assets/js/blocks.js:354
+msgid "Custom Date Format"
+msgstr ""
+
+#: assets/js/blocks.js:355
+msgid "Leave empty for site default date format."
+msgstr ""
+
+#: assets/js/blocks.js:424
+msgid "Show Reading Time"
+msgstr ""
+
+#: assets/js/blocks.js:429
+msgid "Show Word Count"
+msgstr ""
+
+#: assets/js/blocks.js:449
+msgid "Words Per Minute"
+msgstr ""
+
+#: assets/js/blocks.js:458
+msgid "Layout Style"
+msgstr ""
+
+#: assets/js/blocks.js:468
+msgid "e.g., readingTime,wordCount,date,modifiedDate,author"
+msgstr ""
+
+#: assets/js/blocks.js:537
+msgid "Show Post Title"
+msgstr ""
+
+#: assets/js/blocks.js:542
+msgid "Show Featured Image"
+msgstr ""
+
+#: assets/js/blocks.js:552
+msgid "Show Category"
+msgstr ""
+
+#: assets/js/blocks.js:557
+msgid "Layout Option"
+msgstr ""
+
+#: assets/js/blocks.js:560
+msgid "Side by Side Grid"
+msgstr ""
+
+#: assets/js/blocks.js:561
+msgid "Vertical Stack"
+msgstr ""
+
+#: assets/js/blocks.js:187
+#: assets/js/blocks.js:304
+msgid "Icon Size (px)"
+msgstr ""
+
+#: assets/js/blocks.js:195
+#: assets/js/blocks.js:296
+msgid "Item Spacing (px)"
+msgstr ""
+
+#: assets/js/blocks.js:203
+msgid "Separator Style"
+msgstr ""
+
+#: assets/js/blocks.js:206
+msgid "Dot (·)"
+msgstr ""
+
+#: assets/js/blocks.js:207
+msgid "Slash (/)"
+msgstr ""
+
+#: assets/js/blocks.js:208
+msgid "Dash (-)"
+msgstr ""
+
+#: assets/js/blocks.js:209
+msgid "Pipe (|)"
+msgstr ""
+
+#: assets/js/blocks.js:288
+msgid "Inline Row"
+msgstr ""
+
+#: assets/js/blocks.js:289
+msgid "Wrap Items"
+msgstr ""
+
+#: assets/js/blocks.js:290
+msgid "Compact Stack"
+msgstr ""
+
+#: assets/js/blocks.js:374
+msgid "Title Font Size (px)"
+msgstr ""
+
+#: assets/js/blocks.js:380
+msgid "Title Color"
+msgstr ""
+
+#: assets/js/blocks.js:386
+msgid "Thumbnail Size (px)"
+msgstr ""
+
+#: assets/js/blocks.js:394
+msgid "Gap Between Cards (px)"
+msgstr ""
+
+#: assets/js/blocks.js:402
+msgid "Border Style"
+msgstr ""
+
+#: assets/js/blocks.js:405
+msgid "Solid"
+msgstr ""
+
+#: assets/js/blocks.js:406
+msgid "Dashed"
+msgstr ""
+
+#: assets/js/blocks.js:407
+msgid "Dotted"
+msgstr ""
+
+#: assets/js/blocks.js:408
+msgid "None"
+msgstr ""

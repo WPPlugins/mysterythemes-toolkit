@@ -1,0 +1,43 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mysterythemes-toolkit/post-navigation",
+	"version": "1.0.0",
+	"title": "MT: Post Navigation",
+	"category": "mysterythemes-toolkit",
+	"icon": "leftright",
+	"description": "Display links to the previous and next posts with optional featured image, title, date, and category.",
+	"keywords": ["navigation", "post", "previous", "next", "pagination"],
+	"textdomain": "mysterythemes-toolkit",
+	"editorScript": "mysterythemes-toolkit-blocks",
+	"style": "file:../../assets/css/blocks.css",
+	"editorStyle": "file:../../assets/css/editor.css",
+	"render": "file:./render.php",
+	"usesContext": ["postId", "postType"],
+	"attributes": {
+		"showTitle": { "type": "boolean", "default": true },
+		"showImage": { "type": "boolean", "default": true },
+		"showDate": { "type": "boolean", "default": false },
+		"showCategory": { "type": "boolean", "default": false },
+		"layout": { "type": "string", "default": "grid" },
+		"titleFontSize": { "type": "integer", "default": 16 },
+		"titleColor": { "type": "string", "default": "" },
+		"thumbnailSize": { "type": "integer", "default": 52 },
+		"gap": { "type": "integer", "default": 20 },
+		"borderStyle": { "type": "string", "default": "solid" },
+		"fontSize": { "type": "integer", "default": 14 },
+		"textColor": { "type": "string", "default": "" },
+		"accentColor": { "type": "string", "default": "#3a83f7" },
+		"backgroundColor": { "type": "string", "default": "" },
+		"borderColor": { "type": "string", "default": "" },
+		"borderWidth": { "type": "integer", "default": 1 },
+		"borderRadius": { "type": "integer", "default": 6 },
+		"padding": { "type": "string", "default": "" },
+		"margin": { "type": "string", "default": "" },
+		"alignment": { "type": "string", "default": "left" }
+	},
+	"supports": {
+		"html": false,
+		"spacing": { "margin": true, "padding": true }
+	}
+}
