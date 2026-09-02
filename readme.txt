@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, post meta, content info, post navigation
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,10 @@ Yes. You can customize colors, font sizes, spacing, borders, padding, and alignm
 * PHP 7.4 or higher
 
 == Changelog ==
+
+= 1.0.1 =
+* Removed unnecessary `load_plugin_textdomain()` usage for WordPress.org translation loading.
+* Updated plugin metadata and WordPress.org compatibility.
 
 = 1.0.0 =
 * Initial release.

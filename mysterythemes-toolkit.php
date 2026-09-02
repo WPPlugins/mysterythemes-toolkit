@@ -10,7 +10,7 @@
  * Plugin Name: MysteryThemes Toolkit
  * Plugin URI: 
  * Description: Common Gutenberg blocks and reusable content tools for MysteryThemes themes and any WordPress theme.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: MysteryThemes
  * Author URI: https://mysterythemes.com/
  * License: GPL-2.0-or-later
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'MYSTERYTHEMES_TOOLKIT_VERSION' ) ) {
-	define( 'MYSTERYTHEMES_TOOLKIT_VERSION', '1.0.0' );
+	define( 'MYSTERYTHEMES_TOOLKIT_VERSION', '1.0.1' );
 }
 
 if ( ! defined( 'MYSTERYTHEMES_TOOLKIT_FILE' ) ) {
@@ -40,22 +40,6 @@ if ( ! defined( 'MYSTERYTHEMES_TOOLKIT_DIR' ) ) {
 if ( ! defined( 'MYSTERYTHEMES_TOOLKIT_URL' ) ) {
 	define( 'MYSTERYTHEMES_TOOLKIT_URL', plugin_dir_url( __FILE__ ) );
 }
-
-/**
- * Load plugin textdomain.
- *
- * @since 1.0.0
- *
- * @return void
- */
-function mysterythemes_toolkit_load_textdomain() {
-	load_plugin_textdomain(
-		'mysterythemes-toolkit',
-		false,
-		dirname( plugin_basename( __FILE__ ) ) . '/languages'
-	);
-}
-add_action( 'init', 'mysterythemes_toolkit_load_textdomain' );
 
 /**
  * Register MysteryThemes Toolkit blocks.
