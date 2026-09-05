@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "news-portal/ads-banner",
+  "version": "1.0.0",
+  "title": "NP: Ads Banner",
+  "category": "news-portal",
+  "icon": "format-image",
+  "description": "Displays advertisement banner image with optional link.",
+  "keywords": ["banner", "ads", "advertisement", "news portal"],
+  "textdomain": "mysterythemes-toolkit",
+  "editorScript": "mysterythemes-toolkit-news-portal-blocks",
+  "style": "mysterythemes-toolkit-news-portal-blocks",
+  "editorStyle": "mysterythemes-toolkit-news-portal-editor",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "bannerTitle": {
+      "type": "string",
+      "default": ""
+    },
+    "bannerImage": {
+      "type": "string",
+      "default": ""
+    },
+    "bannerUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "bannerTarget": {
+      "type": "boolean",
+      "default": false
+    },
+    "bannerRel": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

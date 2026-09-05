@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "news-portal/carousel",
+  "version": "1.0.0",
+  "title": "NP: Carousel",
+  "category": "news-portal",
+  "icon": "images-alt2",
+  "description": "Displays posts from selected categories in a responsive carousel.",
+  "keywords": ["carousel", "posts", "slider", "news portal"],
+  "textdomain": "mysterythemes-toolkit",
+  "editorScript": "mysterythemes-toolkit-news-portal-blocks",
+  "style": "mysterythemes-toolkit-news-portal-blocks",
+  "editorStyle": "mysterythemes-toolkit-news-portal-editor",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "blockTitle": {
+      "type": "string",
+      "default": ""
+    },
+    "categoryIds": {
+      "type": "array",
+      "default": []
+    },
+    "layout": {
+      "type": "string",
+      "default": "layout1"
+    }
+  }
+}

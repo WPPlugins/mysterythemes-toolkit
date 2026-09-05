@@ -6,7 +6,11 @@
 
 /* MysteryThemes Toolkit Inserter Styling */
 .block-editor-block-types-list__item[data-id^="mysterythemes-toolkit/"] .block-editor-block-types-list__item-icon,
-.block-editor-block-card[data-id^="mysterythemes-toolkit/"] .block-editor-block-card__icon {
+.block-editor-block-card[data-id^="mysterythemes-toolkit/"] .block-editor-block-card__icon,
+.block-editor-block-types-list__item[data-id^="mysterythemes-toolkit/"] svg,
+.block-editor-block-card[data-id^="mysterythemes-toolkit/"] svg,
+.block-editor-block-types-list__item[data-id^="mysterythemes-toolkit/"] .dashicon,
+.block-editor-block-types-list__item[data-id^="mysterythemes-toolkit/"] .dashicons {
 	color: #3a83f7;
 	fill: #3a83f7;
 }
@@ -61,6 +65,12 @@
 /* Prevent link click-through navigation in editor preview */
 .block-editor-block-list__block[data-type^="mysterythemes-toolkit/"] a,
 .block-editor-block-list__layout[data-type^="mysterythemes-toolkit/"] a,
+.editor-styles-wrapper .mt-toolkit-post-navigation a,
+.editor-styles-wrapper .mt-toolkit-post-meta a,
+.editor-styles-wrapper .mt-toolkit-content-info a,
+.wp-block-mysterythemes-toolkit-post-meta a,
+.wp-block-mysterythemes-toolkit-content-info a,
+.wp-block-mysterythemes-toolkit-post-navigation a,
 .mt-toolkit-post-navigation a,
 .mt-toolkit-post-meta a,
 .mt-toolkit-content-info a {

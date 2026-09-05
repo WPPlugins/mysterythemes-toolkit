@@ -10,8 +10,8 @@
 	"keywords": ["post", "meta", "author", "date", "comments"],
 	"textdomain": "mysterythemes-toolkit",
 	"editorScript": "mysterythemes-toolkit-blocks",
-	"style": "file:../../assets/css/blocks.css",
-	"editorStyle": "file:../../assets/css/editor.css",
+	"style": "file:../../../../../assets/css/blocks.css",
+	"editorStyle": "file:../../../../../assets/css/editor.css",
 	"render": "file:./render.php",
 	"usesContext": ["postId", "postType"],
 	"attributes": {

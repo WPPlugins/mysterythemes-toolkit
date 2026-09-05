@@ -1,0 +1,263 @@
+/**
+ * News Portal Gutenberg Block Editor Compatibility Stylesheet
+ *
+ * @package MysteryThemes_Toolkit
+ * @since 1.1.0
+ */
+
+/* Clearfixes and wrapper bounds inside block editor canvas */
+.wp-block-news-portal-ads-banner,
+.wp-block-news-portal-recent-posts,
+.wp-block-news-portal-social-media,
+.wp-block-news-portal-block-posts,
+.wp-block-news-portal-featured-posts,
+.wp-block-news-portal-tabbed-posts,
+.wp-block-news-portal-carousel,
+.wp-block-news-portal-featured-slider,
+.editor-styles-wrapper .np-block.news_portal_ads_banner,
+.editor-styles-wrapper .np-block.news_portal_recent_posts,
+.editor-styles-wrapper .np-block.news_portal_social_media,
+.editor-styles-wrapper .np-block.news_portal_block_posts,
+.editor-styles-wrapper .np-block.news_portal_featured_posts,
+.editor-styles-wrapper .np-block.news_portal_tabbed_posts,
+.editor-styles-wrapper .np-block.news_portal_default_tabbed,
+.editor-styles-wrapper .np-block.news_portal_carousel,
+.editor-styles-wrapper .np-block.news_portal_featured_slider {
+	display: block;
+	width: 100%;
+	clear: both;
+	box-sizing: border-box;
+	margin-bottom: 24px;
+}
+
+/* ServerSideRender block bounds */
+.editor-styles-wrapper .components-server-side-render,
+.components-server-side-render {
+	display: block;
+	width: 100%;
+	clear: both;
+}
+
+/* Ensure floats inside ServerSideRender clear properly */
+.wp-block-news-portal-recent-posts .np-recent-posts-wrapper:after,
+.wp-block-news-portal-block-posts .np-block-wrapper:after,
+.wp-block-news-portal-block-posts .np-single-post:after,
+.wp-block-news-portal-featured-posts .np-featured-posts-wrapper:after,
+.wp-block-news-portal-ads-banner .np-ads-wrapper:after,
+.wp-block-news-portal-tabbed-posts .np-default-tabbed-wrapper:after,
+.wp-block-news-portal-carousel .np-block-wrapper:after,
+.wp-block-news-portal-featured-slider .np-block-wrapper:after {
+	content: "";
+	display: table;
+	clear: both;
+}
+
+/* Ensure Block Posts layouts render properly in editor canvas */
+.editor-styles-wrapper .news_portal_block_posts .layout1 .np-primary-block-wrap {
+	float: left;
+	width: 48%;
+}
+
+.editor-styles-wrapper .news_portal_block_posts .layout1 .np-secondary-block-wrap {
+	float: right;
+	width: 49%;
+}
+
+.editor-styles-wrapper .news_portal_block_posts .layout2 .np-primary-block-wrap,
+.editor-styles-wrapper .news_portal_block_posts .layout2 .np-secondary-block-wrap {
+	margin-left: -3%;
+	width: 103%;
+}
+
+.editor-styles-wrapper .news_portal_block_posts .layout2 .np-primary-block-wrap .np-single-post,
+.editor-styles-wrapper .news_portal_block_posts .layout2 .np-secondary-block-wrap .np-single-post {
+	display: inline-block;
+	float: none;
+	margin-left: 3%;
+	margin-right: -4px;
+	vertical-align: top;
+	width: 47%;
+	box-sizing: border-box;
+}
+
+.editor-styles-wrapper .news_portal_block_posts .layout3 .np-secondary-block-wrap .np-single-post {
+	float: left;
+	width: 31.33%;
+	margin-left: 2%;
+	box-sizing: border-box;
+}
+
+/* Ensure Featured Posts 4-column row & background render properly in editor canvas */
+.editor-styles-wrapper .news_portal_featured_posts .np-block-wrapper {
+	background: #f2f2f2 !important;
+	padding: 20px !important;
+	box-sizing: border-box;
+}
+
+.editor-styles-wrapper .news_portal_featured_posts .np-featured-posts-wrapper {
+	margin-left: -2%;
+	width: 102%;
+	clear: both;
+}
+
+.editor-styles-wrapper .news_portal_featured_posts .np-single-post-wrap {
+	float: left;
+	margin-left: 2%;
+	width: 23%;
+	box-sizing: border-box;
+}
+
+/* Ensure Featured Slider 50% / 50% split renders properly in editor canvas */
+.editor-styles-wrapper .news_portal_featured_slider .slider-posts {
+	float: left;
+	width: 50%;
+	margin: 0;
+	padding: 0;
+	position: relative;
+}
+
+.editor-styles-wrapper .news_portal_featured_slider .featured-posts {
+	float: right;
+	width: 50%;
+	padding: 0;
+}
+
+.editor-styles-wrapper .news_portal_featured_slider .featured-posts .np-single-post-wrap {
+	float: left;
+	margin-bottom: 5px;
+	padding-left: 5px;
+	position: relative;
+	width: 50%;
+	box-sizing: border-box;
+}
+
+/* Ensure Default Tabbed tabs and panel render properly in editor canvas */
+.editor-styles-wrapper .news_portal_default_tabbed ul.widget-tabs {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: block;
+	width: 100%;
+}
+
+.editor-styles-wrapper .news_portal_default_tabbed ul.widget-tabs li {
+	display: inline-block;
+	margin-right: -4px;
+	padding: 5px 0;
+	text-align: center;
+	width: 50%;
+	position: relative;
+	box-sizing: border-box;
+	list-style: none;
+	vertical-align: top;
+}
+
+.editor-styles-wrapper .news_portal_default_tabbed ul.widget-tabs li a {
+	color: #fff !important;
+	font-weight: 600;
+	text-transform: uppercase;
+	display: block;
+	font-size: 13px;
+	text-decoration: none;
+}
+
+.editor-styles-wrapper .news_portal_default_tabbed .np-tabbed-section {
+	border: 1px solid #e1e1e1;
+	border-top: none;
+	padding: 20px;
+	background: #fff;
+	box-sizing: border-box;
+	clear: both;
+}
+
+/* Recent Posts in editor: match classic widget */
+.editor-styles-wrapper .news_portal_recent_posts .np-recent-posts-wrapper ul,
+.news_portal_recent_posts .np-recent-posts-wrapper ul {
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.editor-styles-wrapper .news_portal_recent_posts .np-recent-posts-wrapper ul li,
+.news_portal_recent_posts .np-recent-posts-wrapper ul li {
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: none !important;
+}
+
+.editor-styles-wrapper .news_portal_recent_posts .np-recent-posts-wrapper .np-single-post {
+	margin-bottom: 10px;
+	padding-bottom: 10px;
+	border-bottom: none !important;
+}
+
+/* Align image banners properly in editor */
+.news_portal_ads_banner {
+	text-align: center;
+}
+
+.news_portal_ads_banner img {
+	display: inline-block;
+	max-width: 100%;
+	height: auto;
+}
+
+/* Ensure social icon links align correctly in editor */
+.mt-social-icons-wrapper {
+	text-align: center;
+	margin-bottom: -20px;
+}
+
+.news_portal_social_media .social-link {
+	display: inline-block;
+	vertical-align: top;
+	margin-bottom: 10px;
+}
+
+.news_portal_social_media .social-link a {
+	color: #fff;
+	display: block;
+	margin-right: 10px;
+	padding: 7px 14px;
+	text-decoration: none;
+}
+
+/* News Portal Inserter Icon Color - Match Toolkit Blue #3a83f7 */
+.block-editor-block-types-list__item[data-id^="news-portal/"] .block-editor-block-types-list__item-icon,
+.block-editor-block-card[data-id^="news-portal/"] .block-editor-block-card__icon,
+.block-editor-block-types-list__item[data-id^="news-portal/"] svg,
+.block-editor-block-card[data-id^="news-portal/"] svg,
+.block-editor-block-types-list__item[data-id^="news-portal/"] .dashicon,
+.block-editor-block-types-list__item[data-id^="news-portal/"] .dashicons {
+	color: #3a83f7 !important;
+	fill: #3a83f7 !important;
+}
+
+.block-editor-block-types-list__item[data-id^="news-portal/"]:hover,
+.block-editor-block-types-list__item[data-id^="news-portal/"]:focus {
+	border-color: #3a83f7;
+	box-shadow: 0 0 0 1px #3a83f7;
+}
+
+/* Prevent link click-through navigation in editor preview (except tab controls) */
+.block-editor-block-list__block[data-type^="news-portal/"] a:not([href^="#"]),
+.block-editor-block-list__layout[data-type^="news-portal/"] a:not([href^="#"]),
+.np-block.news_portal_ads_banner a,
+.np-block.news_portal_recent_posts a,
+.np-block.news_portal_social_media a,
+.np-block.news_portal_block_posts a,
+.np-block.news_portal_featured_posts a,
+.np-block.news_portal_carousel a,
+.np-block.news_portal_featured_slider a {
+	pointer-events: none !important;
+	cursor: default !important;
+}
+
+/* Allow interaction with LightSlider controls and Tabs in editor preview */
+.np-block.news_portal_carousel .carousel-controls,
+.np-block.news_portal_featured_slider .lSAction > a,
+.news_portal_default_tabbed ul.widget-tabs li a {
+	pointer-events: auto !important;
+	cursor: pointer !important;
+}

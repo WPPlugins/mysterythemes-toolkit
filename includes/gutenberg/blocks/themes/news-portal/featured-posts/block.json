@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "news-portal/featured-posts",
+  "version": "1.0.0",
+  "title": "NP: Featured Posts",
+  "category": "news-portal",
+  "icon": "star-filled",
+  "description": "Displays featured posts from selected categories.",
+  "keywords": ["featured", "posts", "category", "news portal"],
+  "textdomain": "mysterythemes-toolkit",
+  "editorScript": "mysterythemes-toolkit-news-portal-blocks",
+  "style": "mysterythemes-toolkit-news-portal-blocks",
+  "editorStyle": "mysterythemes-toolkit-news-portal-editor",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "blockTitle": {
+      "type": "string",
+      "default": ""
+    },
+    "categoryIds": {
+      "type": "array",
+      "default": []
+    }
+  }
+}

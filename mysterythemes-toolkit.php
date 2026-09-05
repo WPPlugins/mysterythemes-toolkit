@@ -2,15 +2,15 @@
 /**
  * MysteryThemes Toolkit
  *
- * Common Gutenberg blocks and reusable functionality for MysteryThemes themes.
+ * Common Gutenberg blocks, theme integrations, and reusable functionality for MysteryThemes themes.
  *
  * @package MysteryThemes_Toolkit
  * @since 1.0.0
  *
  * Plugin Name: MysteryThemes Toolkit
- * Plugin URI: 
- * Description: Common Gutenberg blocks and reusable content tools for MysteryThemes themes and any WordPress theme.
- * Version: 1.0.1
+ * Plugin URI: https://mysterythemes.com/
+ * Description: MysteryThemes Toolkit is a companion plugin for MysteryThemes WordPress themes that extends the block editor with reusable Gutenberg blocks and common theme features. It provides blocks such as Post Meta, Content Info, and Post Navigation to help you create and customize content layouts directly in the WordPress block editor. The plugin is designed to work seamlessly with supported MysteryThemes themes while keeping common block functionality separate, reusable, and theme-independent.
+ * Version: 1.1.0
  * Author: MysteryThemes
  * Author URI: https://mysterythemes.com/
  * License: GPL-2.0-or-later
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'MYSTERYTHEMES_TOOLKIT_VERSION' ) ) {
-	define( 'MYSTERYTHEMES_TOOLKIT_VERSION', '1.0.1' );
+	define( 'MYSTERYTHEMES_TOOLKIT_VERSION', '1.1.0' );
 }
 
 if ( ! defined( 'MYSTERYTHEMES_TOOLKIT_FILE' ) ) {
@@ -41,85 +41,20 @@ if ( ! defined( 'MYSTERYTHEMES_TOOLKIT_URL' ) ) {
 	define( 'MYSTERYTHEMES_TOOLKIT_URL', plugin_dir_url( __FILE__ ) );
 }
 
+// Load main plugin orchestrator class.
+require_once MYSTERYTHEMES_TOOLKIT_DIR . 'includes/class-mysterythemes-toolkit.php';
+
 /**
- * Register MysteryThemes Toolkit blocks.
+ * Main instance of MysteryThemes Toolkit.
  *
- * Blocks are registered from their block.json metadata so that WordPress can
- * manage their editor and frontend assets correctly.
+ * Returns the main instance of MysteryThemes_Toolkit to prevent the need to use globals.
  *
- * @since 1.0.0
- *
- * @return void
+ * @since 1.1.0
+ * @return MysteryThemes_Toolkit
  */
-function mysterythemes_toolkit_register_blocks() {
-	wp_register_script(
-		'mysterythemes-toolkit-blocks',
-		MYSTERYTHEMES_TOOLKIT_URL . 'assets/js/blocks.js',
-		array(
-			'wp-blocks',
-			'wp-block-editor',
-			'wp-components',
-			'wp-element',
-			'wp-i18n',
-			'wp-server-side-render',
-		),
-		MYSTERYTHEMES_TOOLKIT_VERSION,
-		true
-	);
-
-	$blocks = array(
-		'post-meta',
-		'content-info',
-		'post-navigation',
-	);
-
-	foreach ( $blocks as $block ) {
-		$block_path = MYSTERYTHEMES_TOOLKIT_DIR . 'blocks/' . $block;
-
-		if ( file_exists( $block_path . '/block.json' ) ) {
-			register_block_type( $block_path );
-		}
-	}
+function mysterythemes_toolkit() {
+	return MysteryThemes_Toolkit::get_instance();
 }
-add_action( 'init', 'mysterythemes_toolkit_register_blocks' );
 
-/**
- * Register MysteryThemes Toolkit block category and place it first in the inserter.
- *
- * @since 1.0.0
- *
- * @param array                   $block_categories Array of categories for block types.
- * @param WP_Block_Editor_Context $editor_context   The current block editor context.
- * @return array
- */
-function mysterythemes_toolkit_block_categories( $block_categories, $editor_context ) {
-	$category = array(
-		'slug'  => 'mysterythemes-toolkit',
-		'title' => __( 'MysteryThemes Toolkit', 'mysterythemes-toolkit' ),
-		'icon'  => null,
-	);
-
-	array_unshift( $block_categories, $category );
-
-	return $block_categories;
-}
-add_filter( 'block_categories_all', 'mysterythemes_toolkit_block_categories', 10, 2 );
-
-/**
- * Enqueue Dashicons stylesheet for frontend and editor block rendering.
- *
- * @since 1.0.0
- *
- * @return void
- */
-function mysterythemes_toolkit_enqueue_block_assets() {
-	wp_enqueue_style( 'dashicons' );
-}
-add_action( 'enqueue_block_assets', 'mysterythemes_toolkit_enqueue_block_assets' );
-
-/**
- * Load common helper functions.
- *
- * @since 1.0.0
- */
-require_once MYSTERYTHEMES_TOOLKIT_DIR . 'includes/common/functions.php';
+// Initialize the plugin.
+mysterythemes_toolkit();

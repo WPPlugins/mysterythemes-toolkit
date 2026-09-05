@@ -136,6 +136,17 @@
 	}
 
 	/**
+	 * Prevent link click-through navigation inside Gutenberg editor canvas.
+	 *
+	 * @param {Object} event Click event.
+	 */
+	function handleEditorLinkClick(event) {
+		if (event.target && typeof event.target.closest === 'function' && event.target.closest('a')) {
+			event.preventDefault();
+		}
+	}
+
+	/**
 	 * Reusable Design Controls component for Toolkit blocks.
 	 *
 	 * @param {Object} props Block props.
@@ -298,7 +309,8 @@
 		edit: function (props) {
 			var attributes = props.attributes;
 			var blockProps = useBlockProps({
-				style: buildBlockInlineStyles(attributes)
+				style: buildBlockInlineStyles(attributes),
+				onClick: handleEditorLinkClick
 			});
 
 			function renderContentTab() {
@@ -415,7 +427,8 @@
 		edit: function (props) {
 			var attributes = props.attributes;
 			var blockProps = useBlockProps({
-				style: buildBlockInlineStyles(attributes)
+				style: buildBlockInlineStyles(attributes),
+				onClick: handleEditorLinkClick
 			});
 
 			function renderContentTab() {
@@ -528,7 +541,8 @@
 		edit: function (props) {
 			var attributes = props.attributes;
 			var blockProps = useBlockProps({
-				style: buildBlockInlineStyles(attributes)
+				style: buildBlockInlineStyles(attributes),
+				onClick: handleEditorLinkClick
 			});
 
 			function renderContentTab() {
