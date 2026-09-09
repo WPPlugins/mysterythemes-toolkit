@@ -10,7 +10,7 @@
  * Plugin Name: MysteryThemes Toolkit
  * Plugin URI: https://mysterythemes.com/
  * Description: MysteryThemes Toolkit is a companion plugin for MysteryThemes WordPress themes that extends the block editor with reusable Gutenberg blocks and common theme features. It provides blocks such as Post Meta, Content Info, and Post Navigation to help you create and customize content layouts directly in the WordPress block editor. The plugin is designed to work seamlessly with supported MysteryThemes themes while keeping common block functionality separate, reusable, and theme-independent.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: MysteryThemes
  * Author URI: https://mysterythemes.com/
  * License: GPL-2.0-or-later
@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'MYSTERYTHEMES_TOOLKIT_VERSION' ) ) {
-	define( 'MYSTERYTHEMES_TOOLKIT_VERSION', '1.1.0' );
+	define( 'MYSTERYTHEMES_TOOLKIT_VERSION', '1.1.1' );
 }
 
 if ( ! defined( 'MYSTERYTHEMES_TOOLKIT_FILE' ) ) {

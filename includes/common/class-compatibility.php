@@ -28,6 +28,20 @@ if ( ! class_exists( 'MysteryThemes_Toolkit_Compatibility' ) ) {
 		 * @return void
 		 */
 		public static function init() {
+			if ( did_action( 'after_setup_theme' ) ) {
+				self::load_fallbacks();
+			} else {
+				add_action( 'after_setup_theme', array( __CLASS__, 'load_fallbacks' ), 20 );
+			}
+		}
+
+		/**
+		 * Load fallback helper functions and hooks after active theme has loaded.
+		 *
+		 * @since 1.1.0
+		 * @return void
+		 */
+		public static function load_fallbacks() {
 			self::define_theme_fallbacks();
 			self::define_layout_fallbacks();
 			self::define_title_hook_fallback();
@@ -99,6 +113,9 @@ if ( ! class_exists( 'MysteryThemes_Toolkit_Compatibility' ) ) {
 				 * @return mixed
 				 */
 				function news_portal_get_customizer_option_value( $option_name, $default = '' ) {
+					if ( empty( $default ) && function_exists( 'news_portal_get_customizer_default' ) ) {
+						$default = news_portal_get_customizer_default( $option_name );
+					}
 					return get_theme_mod( $option_name, $default );
 				}
 			}

@@ -4,7 +4,7 @@ Tags: gutenberg, blocks, wordpress blocks, block editor, toolkit
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,14 @@ Yes, supported News Portal Gutenberg blocks use MysteryThemes Toolkit as their c
 * PHP 7.4 or higher
 
 == Changelog ==
+
+= 1.1.1 =
+* Fixed a compatibility issue with News Portal Free where category and archive pages could stop displaying posts when MysteryThemes Toolkit was active.
+* Improved theme compatibility initialization by delaying fallback function registration until after the active theme is initialized.
+* Prevented Toolkit compatibility fallbacks from overriding native News Portal theme functions.
+* Improved fallback handling for News Portal customizer default values.
+* Added defensive handling for News Portal archive layout defaults.
+* Maintained compatibility with existing MysteryThemes Toolkit common Gutenberg blocks.
 
 = 1.1.0 =
 * Added modular Gutenberg framework and Theme Integrations architecture.
