@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "news-portal/timeline",
+  "version": "1.0.0",
+  "title": "NP: Timeline",
+  "category": "news-portal",
+  "icon": "clock",
+  "description": "Displays posts in multiple timeline layouts.",
+  "keywords": ["timeline", "timeline classic", "posts", "chronological", "news portal"],
+  "textdomain": "mysterythemes-toolkit",
+  "editorScript": "mysterythemes-toolkit-news-portal-blocks",
+  "style": "mysterythemes-toolkit-news-portal-blocks",
+  "editorStyle": "mysterythemes-toolkit-news-portal-editor",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "timelineTitle": {
+      "type": "string",
+      "default": ""
+    },
+    "postSource": {
+      "type": "string",
+      "default": "recent",
+      "enum": ["recent", "random", "latest_commented"]
+    },
+    "layout": {
+      "type": "string",
+      "default": "layout1",
+      "enum": ["layout1", "layout2", "layout3"]
+    },
+    "postsCount": {
+      "type": "number",
+      "default": 5
+    },
+    "showThumbnail": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

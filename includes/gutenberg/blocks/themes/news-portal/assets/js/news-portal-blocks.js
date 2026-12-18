@@ -17,6 +17,7 @@
 	var TextControl = wp.components.TextControl;
 	var SelectControl = wp.components.SelectControl;
 	var ToggleControl = wp.components.ToggleControl;
+	var CheckboxControl = wp.components.CheckboxControl || wp.components.ToggleControl;
 	var RangeControl = wp.components.RangeControl;
 	var Button = wp.components.Button;
 
@@ -726,6 +727,89 @@
 					{ ref: wrapperRef, className: 'np-block-render-wrapper' },
 					el(ServerSideRender, { block: 'news-portal/tabbed-posts', attributes: attributes })
 				)
+			);
+		},
+		save: function () {
+			return null;
+		}
+	});
+
+	// 9. Timeline Block
+	registerBlockType('news-portal/timeline', {
+		icon: {
+			foreground: brandIconColor,
+			src: 'clock'
+		},
+		edit: function (props) {
+			var attributes = props.attributes;
+			var setAttributes = props.setAttributes;
+			var blockProps = useBlockProps();
+
+			var timelineTitle = attributes.timelineTitle || '';
+			var postSource = attributes.postSource || 'recent';
+			var layout = attributes.layout || 'layout1';
+			var postsCount = (typeof attributes.postsCount === 'number' && attributes.postsCount >= 1)
+				? attributes.postsCount
+				: 5;
+			var showThumbnail = (typeof attributes.showThumbnail === 'boolean')
+				? attributes.showThumbnail
+				: true;
+
+			var inspectorControls = el(
+				InspectorControls,
+				{},
+				el(
+					PanelBody,
+					{ title: __('Timeline Settings', 'mysterythemes-toolkit'), initialOpen: true },
+					el(TextControl, {
+						label: __('Timeline Title', 'mysterythemes-toolkit'),
+						help: __('Enter your timeline title. Leave blank to hide the title.', 'mysterythemes-toolkit'),
+						value: timelineTitle,
+						onChange: function (val) { setAttributes({ timelineTitle: val }); }
+					}),
+					el(SelectControl, {
+						label: __('Post Source', 'mysterythemes-toolkit'),
+						value: postSource,
+						options: [
+							{ label: __('Recent Posts', 'mysterythemes-toolkit'), value: 'recent' },
+							{ label: __('Random Posts', 'mysterythemes-toolkit'), value: 'random' },
+							{ label: __('Latest Commented Posts', 'mysterythemes-toolkit'), value: 'latest_commented' }
+						],
+						onChange: function (val) { setAttributes({ postSource: val }); }
+					}),
+					el(SelectControl, {
+						label: __('Timeline Layout', 'mysterythemes-toolkit'),
+						value: layout,
+						options: [
+							{ label: __('Layout 1 (Classic Vertical Timeline)', 'mysterythemes-toolkit'), value: 'layout1' },
+							{ label: __('Layout 2 (Editorial Numbered List)', 'mysterythemes-toolkit'), value: 'layout2' },
+							{ label: __('Layout 3 (Card Timeline)', 'mysterythemes-toolkit'), value: 'layout3' }
+						],
+						onChange: function (val) { setAttributes({ layout: val }); }
+					}),
+					el(RangeControl, {
+						label: __('Number of Posts', 'mysterythemes-toolkit'),
+						value: postsCount,
+						onChange: function (val) {
+							var parsed = parseInt(val, 10);
+							setAttributes({ postsCount: (!isNaN(parsed) && parsed >= 1) ? parsed : 5 });
+						},
+						min: 1,
+						max: 20
+					}),
+					el(CheckboxControl, {
+						label: __('Show Thumbnail', 'mysterythemes-toolkit'),
+						checked: showThumbnail,
+						onChange: function (val) { setAttributes({ showThumbnail: !!val }); }
+					})
+				)
+			);
+
+			return el(
+				'div',
+				blockProps,
+				inspectorControls,
+				el(ServerSideRender, { block: 'news-portal/timeline', attributes: attributes })
 			);
 		},
 		save: function () {

@@ -14,6 +14,7 @@
 .wp-block-news-portal-tabbed-posts,
 .wp-block-news-portal-carousel,
 .wp-block-news-portal-featured-slider,
+.wp-block-news-portal-timeline,
 .editor-styles-wrapper .np-block.news_portal_ads_banner,
 .editor-styles-wrapper .np-block.news_portal_recent_posts,
 .editor-styles-wrapper .np-block.news_portal_social_media,
@@ -22,7 +23,8 @@
 .editor-styles-wrapper .np-block.news_portal_tabbed_posts,
 .editor-styles-wrapper .np-block.news_portal_default_tabbed,
 .editor-styles-wrapper .np-block.news_portal_carousel,
-.editor-styles-wrapper .np-block.news_portal_featured_slider {
+.editor-styles-wrapper .np-block.news_portal_featured_slider,
+.editor-styles-wrapper .np-block.news_portal_timeline_classic {
 	display: block;
 	width: 100%;
 	clear: both;
@@ -46,7 +48,8 @@
 .wp-block-news-portal-ads-banner .np-ads-wrapper:after,
 .wp-block-news-portal-tabbed-posts .np-default-tabbed-wrapper:after,
 .wp-block-news-portal-carousel .np-block-wrapper:after,
-.wp-block-news-portal-featured-slider .np-block-wrapper:after {
+.wp-block-news-portal-featured-slider .np-block-wrapper:after,
+.wp-block-news-portal-timeline .np-timeline-classic-wrapper:after {
 	content: "";
 	display: table;
 	clear: both;
@@ -192,6 +195,31 @@
 	border-bottom: none !important;
 }
 
+/* Timeline Classic in editor: reset editor list/image defaults and match frontend date icon */
+.editor-styles-wrapper .news_portal_timeline_classic .np-timeline-list {
+	list-style: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.editor-styles-wrapper .news_portal_timeline_classic .np-timeline-item {
+	margin: 0;
+}
+
+.editor-styles-wrapper .news_portal_timeline_classic .np-timeline-thumb img {
+	height: 100%;
+	width: 100%;
+	object-fit: cover;
+}
+
+.editor-styles-wrapper .news_portal_timeline_classic .posted-on::before {
+	content: "\f073";
+	font-family: "Font Awesome 6 Free";
+	font-weight: 400;
+	font-style: normal;
+	margin-right: 5px;
+}
+
 /* Align image banners properly in editor */
 .news_portal_ads_banner {
 	text-align: center;
@@ -249,7 +277,8 @@
 .np-block.news_portal_block_posts a,
 .np-block.news_portal_featured_posts a,
 .np-block.news_portal_carousel a,
-.np-block.news_portal_featured_slider a {
+.np-block.news_portal_featured_slider a,
+.np-block.news_portal_timeline_classic a {
 	pointer-events: none !important;
 	cursor: default !important;
 }

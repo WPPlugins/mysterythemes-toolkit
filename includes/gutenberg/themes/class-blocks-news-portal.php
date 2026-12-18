@@ -2,7 +2,7 @@
 /**
  * News Portal Gutenberg Blocks Integration Class
  *
- * Registers the 8 free News Portal Gutenberg blocks and provides backward compatibility
+ * Registers the 9 free News Portal Gutenberg blocks and provides backward compatibility
  * render functions and asset management.
  *
  * @package MysteryThemes_Toolkit
@@ -42,6 +42,7 @@ if ( ! class_exists( 'MysteryThemes_Toolkit_News_Portal_Blocks' ) ) {
 			'recent-posts',
 			'social-media',
 			'tabbed-posts',
+			'timeline',
 		);
 
 		/**
@@ -97,6 +98,7 @@ if ( ! class_exists( 'MysteryThemes_Toolkit_News_Portal_Blocks' ) ) {
 			}
 
 			add_action( 'init', array( $this, 'register_blocks' ) );
+			add_action( 'enqueue_block_assets', array( $this, 'enqueue_editor_canvas_assets' ) );
 			add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
 			add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets' ) );
 
@@ -105,7 +107,7 @@ if ( ! class_exists( 'MysteryThemes_Toolkit_News_Portal_Blocks' ) ) {
 		}
 
 		/**
-		 * Register all 8 News Portal Gutenberg blocks.
+		 * Register all 9 News Portal Gutenberg blocks.
 		 *
 		 * @since 1.1.0
 		 * @return void
@@ -126,16 +128,12 @@ if ( ! class_exists( 'MysteryThemes_Toolkit_News_Portal_Blocks' ) ) {
 		}
 
 		/**
-		 * Enqueue editor assets for News Portal blocks.
+		 * Register shared vendor styles/scripts and News Portal block stylesheets.
 		 *
-		 * @since 1.1.0
+		 * @since 1.1.2
 		 * @return void
 		 */
-		public function enqueue_editor_assets() {
-			if ( ! self::is_theme_active() ) {
-				return;
-			}
-
+		protected function register_shared_assets() {
 			// Register FontAwesome.
 			wp_register_style(
 				'font-awesome',
@@ -160,25 +158,87 @@ if ( ! class_exists( 'MysteryThemes_Toolkit_News_Portal_Blocks' ) ) {
 				true
 			);
 
-			// Enqueue editor stylesheet for News Portal blocks.
-			wp_enqueue_style(
+			wp_register_style(
 				'mysterythemes-toolkit-news-portal-blocks',
 				MYSTERYTHEMES_TOOLKIT_URL . 'includes/gutenberg/blocks/themes/news-portal/assets/css/news-portal-blocks.css',
 				array( 'font-awesome', 'lightslider-style' ),
 				MYSTERYTHEMES_TOOLKIT_VERSION
 			);
 
-			wp_enqueue_style(
+			wp_register_style(
 				'mysterythemes-toolkit-news-portal-editor',
 				MYSTERYTHEMES_TOOLKIT_URL . 'includes/gutenberg/blocks/themes/news-portal/assets/css/news-portal-editor.css',
 				array( 'mysterythemes-toolkit-news-portal-blocks' ),
 				MYSTERYTHEMES_TOOLKIT_VERSION
 			);
+		}
+
+		/**
+		 * Attach News Portal dynamic Customizer CSS to the active WP_Styles instance once.
+		 *
+		 * Checks the active WP_Styles registry so both the iframed editor canvas (which uses
+		 * a separate WP_Styles instance during enqueue_block_assets) and non-iframed editors
+		 * receive the dynamic CSS without duplication.
+		 *
+		 * @since 1.1.2
+		 * @return void
+		 */
+		protected function attach_editor_dynamic_css() {
+			if ( ! function_exists( 'wp_add_inline_style' ) ) {
+				return;
+			}
+
+			if ( function_exists( 'wp_styles' ) ) {
+				$styles = wp_styles();
+				if ( $styles && method_exists( $styles, 'get_data' ) ) {
+					$existing = $styles->get_data( 'mysterythemes-toolkit-news-portal-blocks', 'after' );
+					if ( ! empty( $existing ) ) {
+						return;
+					}
+				}
+			}
+
+			wp_add_inline_style( 'mysterythemes-toolkit-news-portal-blocks', $this->get_editor_dynamic_css() );
+		}
+
+		/**
+		 * Enqueue block styles and dynamic colors inside the WP 6.3+ iframed editor canvas.
+		 *
+		 * @since 1.1.2
+		 * @return void
+		 */
+		public function enqueue_editor_canvas_assets() {
+			if ( ! is_admin() || ! self::is_theme_active() ) {
+				return;
+			}
+
+			$this->register_shared_assets();
+
+			wp_enqueue_style( 'mysterythemes-toolkit-news-portal-blocks' );
+			wp_enqueue_style( 'mysterythemes-toolkit-news-portal-editor' );
+
+			$this->attach_editor_dynamic_css();
+		}
+
+		/**
+		 * Enqueue editor assets for News Portal blocks.
+		 *
+		 * @since 1.1.0
+		 * @return void
+		 */
+		public function enqueue_editor_assets() {
+			if ( ! self::is_theme_active() ) {
+				return;
+			}
+
+			$this->register_shared_assets();
+
+			// Enqueue editor stylesheets for News Portal blocks.
+			wp_enqueue_style( 'mysterythemes-toolkit-news-portal-blocks' );
+			wp_enqueue_style( 'mysterythemes-toolkit-news-portal-editor' );
 
 			// Inject News Portal theme dynamic Customizer colors into editor stylesheet.
-			if ( function_exists( 'wp_add_inline_style' ) ) {
-				wp_add_inline_style( 'mysterythemes-toolkit-news-portal-blocks', $this->get_editor_dynamic_css() );
-			}
+			$this->attach_editor_dynamic_css();
 
 			// Enqueue unified React block editor script.
 			wp_enqueue_script(
@@ -265,7 +325,8 @@ if ( ! class_exists( 'MysteryThemes_Toolkit_News_Portal_Blocks' ) ) {
 .editor-styles-wrapper .news_portal_featured_slider .np-slide-content-wrap .post-title a:hover,
 .editor-styles-wrapper .news_portal_carousel .np-single-post .np-post-title a:hover,
 .editor-styles-wrapper .news_portal_block_posts .layout3 .np-primary-block-wrap .np-single-post .np-post-title a:hover,
-.editor-styles-wrapper .news_portal_default_tabbed #comments ul .np-comment-desc-wrap a {
+.editor-styles-wrapper .news_portal_default_tabbed #comments ul .np-comment-desc-wrap a,
+.editor-styles-wrapper .news_portal_timeline_classic .np-timeline-classic-wrapper.layout2 .np-timeline-rank {
 	color: " . esc_attr( $theme_color ) . ";
 }
 .editor-styles-wrapper .news_portal_default_tabbed ul.widget-tabs li,
@@ -273,8 +334,13 @@ if ( ! class_exists( 'MysteryThemes_Toolkit_News_Portal_Blocks' ) ) {
 .editor-styles-wrapper .news_portal_featured_slider .slider-posts .lSAction > a:hover,
 .editor-styles-wrapper .news_portal_slider .lSAction > a:hover,
 .editor-styles-wrapper .news_portal_carousel .carousel-controls:hover,
-.editor-styles-wrapper .np-full-width-title-nav-wrap .carousel-nav-action .carousel-controls:hover {
+.editor-styles-wrapper .np-full-width-title-nav-wrap .carousel-nav-action .carousel-controls:hover,
+.editor-styles-wrapper .news_portal_timeline_classic .np-timeline-classic-wrapper.layout1 .np-timeline-rank,
+.editor-styles-wrapper .news_portal_timeline_classic .np-timeline-classic-wrapper.layout3 .np-timeline-rank {
 	background: " . esc_attr( $theme_color ) . ";
+}
+.editor-styles-wrapper .news_portal_timeline_classic .np-timeline-classic-wrapper.layout3 .np-timeline-content {
+	border-left-color: " . esc_attr( $theme_color ) . ";
 }
 .editor-styles-wrapper .news_portal_default_tabbed ul.widget-tabs li.ui-tabs-active,
 .editor-styles-wrapper .news_portal_default_tabbed ul.widget-tabs li:hover {
@@ -691,6 +757,271 @@ if ( ! class_exists( 'MysteryThemes_Toolkit_News_Portal_Blocks' ) ) {
 				}
 			}
 			wp_reset_postdata();
+		}
+
+		/**
+		 * Modify SQL clauses to order Timeline posts by latest approved comment activity.
+		 *
+		 * Mirrors News_Portal_Timeline_Classic::filter_latest_commented_clauses().
+		 *
+		 * @since 1.1.2
+		 * @param array    $clauses Associative array of SQL clauses for the query.
+		 * @param WP_Query $query   The WP_Query instance.
+		 * @return array
+		 */
+		public static function filter_timeline_latest_commented_clauses( $clauses, $query ) {
+			if ( ! $query->get( 'news_portal_timeline_latest_commented' ) ) {
+				return $clauses;
+			}
+
+			global $wpdb;
+
+			$clauses['join'] .= " INNER JOIN {$wpdb->comments} AS np_tc_comments ON ( {$wpdb->posts}.ID = np_tc_comments.comment_post_ID AND np_tc_comments.comment_approved = '1' )";
+
+			if ( empty( $clauses['groupby'] ) ) {
+				$clauses['groupby'] = "{$wpdb->posts}.ID";
+			}
+
+			$clauses['orderby'] = "MAX( np_tc_comments.comment_date_gmt ) DESC, {$wpdb->posts}.post_date_gmt DESC";
+
+			return $clauses;
+		}
+
+		/**
+		 * Resolve whether Timeline thumbnails should be displayed for block attributes.
+		 *
+		 * Defaults to true when the attribute is omitted.
+		 *
+		 * @since 1.1.2
+		 * @param array $attributes Block attributes.
+		 * @return bool
+		 */
+		protected static function is_timeline_thumbnail_enabled( $attributes ) {
+			if ( ! is_array( $attributes ) || ! array_key_exists( 'showThumbnail', $attributes ) ) {
+				return true;
+			}
+
+			$value = $attributes['showThumbnail'];
+			if ( false === $value || 0 === $value || '0' === $value || '' === $value || 'false' === $value || 'hide' === $value ) {
+				return false;
+			}
+
+			return true;
+		}
+
+		/**
+		 * Resolve News Portal image size for the selected Timeline layout.
+		 *
+		 * @since 1.1.2
+		 * @param string $layout Selected Timeline layout slug.
+		 * @return string
+		 */
+		protected static function get_timeline_thumbnail_size( $layout ) {
+			if ( 'layout3' === $layout ) {
+				return 'news-portal-block-medium';
+			}
+
+			return 'news-portal-block-thumb';
+		}
+
+		/**
+		 * Build WP_Query arguments for the Timeline block post source.
+		 *
+		 * @since 1.1.2
+		 * @param string $post_source    Selected post source slug.
+		 * @param int    $posts_count    Number of posts to query.
+		 * @param bool   $show_thumbnail Whether thumbnails are enabled.
+		 * @param array  $attributes     Block attributes.
+		 * @return array
+		 */
+		public static function get_timeline_query_args( $post_source, $posts_count, $show_thumbnail, $attributes = array() ) {
+			$query_args = array(
+				'post_type'              => 'post',
+				'post_status'            => 'publish',
+				'posts_per_page'         => $posts_count,
+				'ignore_sticky_posts'    => true,
+				'has_password'           => false,
+				'no_found_rows'          => true,
+				'update_post_meta_cache' => (bool) $show_thumbnail,
+			);
+
+			switch ( $post_source ) {
+				case 'random':
+					$query_args['orderby'] = 'rand';
+					break;
+
+				case 'latest_commented':
+					$query_args['news_portal_timeline_latest_commented'] = true;
+					break;
+
+				case 'recent':
+				default:
+					$query_args['orderby'] = 'date';
+					$query_args['order']   = 'DESC';
+					break;
+			}
+
+			/**
+			 * Filters the query arguments for the News Portal Timeline block.
+			 *
+			 * Uses the same filter hook as News_Portal_Timeline_Classic for compatibility.
+			 *
+			 * @since 1.1.2
+			 *
+			 * @param array  $query_args  Query arguments passed to WP_Query.
+			 * @param string $post_source Selected post source key.
+			 * @param array  $attributes  Block attributes.
+			 */
+			return apply_filters( 'news_portal_timeline_classic_query_args', $query_args, $post_source, $attributes );
+		}
+
+		/**
+		 * Execute the Timeline WP_Query with scoped SQL clauses when needed.
+		 *
+		 * @since 1.1.2
+		 * @param string $post_source    Selected post source slug.
+		 * @param int    $posts_count    Number of posts to query.
+		 * @param bool   $show_thumbnail Whether thumbnails are enabled.
+		 * @param array  $attributes     Block attributes.
+		 * @return WP_Query
+		 */
+		protected static function run_timeline_query( $post_source, $posts_count, $show_thumbnail, $attributes = array() ) {
+			$query_args = self::get_timeline_query_args( $post_source, $posts_count, $show_thumbnail, $attributes );
+
+			if ( ! empty( $query_args['news_portal_timeline_latest_commented'] ) ) {
+				add_filter( 'posts_clauses', array( __CLASS__, 'filter_timeline_latest_commented_clauses' ), 10, 2 );
+				try {
+					$timeline_query = new WP_Query( $query_args );
+				} finally {
+					remove_filter( 'posts_clauses', array( __CLASS__, 'filter_timeline_latest_commented_clauses' ), 10 );
+				}
+			} else {
+				$timeline_query = new WP_Query( $query_args );
+			}
+
+			if ( $show_thumbnail && function_exists( 'update_post_thumbnail_cache' ) && $timeline_query->have_posts() ) {
+				update_post_thumbnail_cache( $timeline_query );
+			}
+
+			return $timeline_query;
+		}
+
+		/**
+		 * Render News Portal Timeline Gutenberg block matching News_Portal_Timeline_Classic output.
+		 *
+		 * @since 1.1.2
+		 * @param array $attributes Block attributes.
+		 * @return string Rendered HTML markup.
+		 */
+		public static function render_timeline_block( $attributes ) {
+			$attributes = is_array( $attributes ) ? $attributes : array();
+
+			$allowed_sources = array( 'recent', 'random', 'latest_commented' );
+			$allowed_layouts = array( 'layout1', 'layout2', 'layout3' );
+
+			$timeline_title = isset( $attributes['timelineTitle'] ) ? sanitize_text_field( $attributes['timelineTitle'] ) : '';
+
+			$raw_source  = isset( $attributes['postSource'] ) ? sanitize_key( $attributes['postSource'] ) : 'recent';
+			$post_source = in_array( $raw_source, $allowed_sources, true ) ? $raw_source : 'recent';
+
+			$raw_layout      = isset( $attributes['layout'] ) ? sanitize_key( $attributes['layout'] ) : 'layout1';
+			$timeline_layout = in_array( $raw_layout, $allowed_layouts, true ) ? $raw_layout : 'layout1';
+
+			$show_thumbnail = self::is_timeline_thumbnail_enabled( $attributes );
+
+			$posts_count = isset( $attributes['postsCount'] ) ? absint( $attributes['postsCount'] ) : 5;
+			if ( $posts_count < 1 ) {
+				$posts_count = 5;
+			}
+
+			$wrapper_classes = array( 'np-block', 'news_portal_timeline_classic', 'np-clearfix' );
+			if ( ! empty( $attributes['className'] ) && is_string( $attributes['className'] ) && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+				$custom_classes = preg_split( '/\s+/', trim( $attributes['className'] ) );
+				if ( is_array( $custom_classes ) ) {
+					foreach ( $custom_classes as $custom_class ) {
+						$sanitized_class = sanitize_html_class( $custom_class );
+						if ( ! empty( $sanitized_class ) ) {
+							$wrapper_classes[] = $sanitized_class;
+						}
+					}
+				}
+			}
+
+			$thumb_size     = self::get_timeline_thumbnail_size( $timeline_layout );
+			$timeline_query = self::run_timeline_query( $post_source, $posts_count, $show_thumbnail, $attributes );
+
+			ob_start();
+			?>
+			<div class="<?php echo esc_attr( implode( ' ', $wrapper_classes ) ); ?>">
+				<div class="np-timeline-classic-wrapper <?php echo esc_attr( $timeline_layout ); ?>">
+					<?php if ( ! empty( $timeline_title ) ) : ?>
+						<h4 class="widget-title"><?php echo esc_html( $timeline_title ); ?></h4>
+					<?php endif; ?>
+
+					<?php if ( $timeline_query->have_posts() ) : ?>
+						<?php $rank = 1; ?>
+						<ol class="np-timeline-list">
+							<?php
+							while ( $timeline_query->have_posts() ) :
+								$timeline_query->the_post();
+								$has_thumb = ( $show_thumbnail && has_post_thumbnail() );
+								?>
+								<li class="np-timeline-item">
+									<span class="np-timeline-rank" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $rank ) ); ?></span>
+									<div class="np-timeline-content<?php echo $has_thumb ? ' has-thumb' : ''; ?>">
+										<?php if ( $has_thumb ) : ?>
+											<div class="np-timeline-thumb">
+												<a href="<?php echo esc_url( get_permalink() ); ?>">
+													<?php
+													the_post_thumbnail(
+														$thumb_size,
+														array(
+															'loading' => 'lazy',
+														)
+													);
+													?>
+												</a>
+											</div><!-- .np-timeline-thumb -->
+										<?php endif; ?>
+										<div class="np-timeline-body">
+											<?php
+											if ( function_exists( 'news_portal_post_categories_list' ) ) {
+												news_portal_post_categories_list();
+											}
+											?>
+											<h3 class="np-post-title small-size">
+												<a href="<?php echo esc_url( get_permalink() ); ?>"><?php echo esc_html( get_the_title() ); ?></a>
+											</h3>
+											<div class="np-post-meta">
+												<span class="posted-on">
+													<a href="<?php echo esc_url( get_permalink() ); ?>" rel="bookmark">
+														<time class="entry-date published" datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
+															<?php echo esc_html( get_the_date() ); ?>
+														</time>
+													</a>
+												</span>
+											</div><!-- .np-post-meta -->
+										</div><!-- .np-timeline-body -->
+									</div><!-- .np-timeline-content -->
+								</li><!-- .np-timeline-item -->
+								<?php
+								$rank++;
+							endwhile;
+							?>
+						</ol>
+					<?php else : ?>
+						<?php
+						$empty_message = ( 'latest_commented' === $post_source )
+							? __( 'No commented posts found.', 'mysterythemes-toolkit' )
+							: __( 'No posts found.', 'mysterythemes-toolkit' );
+						?>
+						<p class="np-timeline-empty"><?php echo esc_html( $empty_message ); ?></p>
+					<?php endif; ?>
+					<?php wp_reset_postdata(); ?>
+				</div><!-- .np-timeline-classic-wrapper -->
+			</div>
+			<?php
+			return ob_get_clean();
 		}
 
 		/**
@@ -1202,6 +1533,13 @@ if ( ! class_exists( 'MysteryThemes_Toolkit_News_Portal_Blocks' ) ) {
 					</div>
 					<?php
 					return ob_get_clean();
+				}
+			}
+
+			// 9. Timeline
+			if ( ! function_exists( 'news_portal_render_timeline_block' ) ) {
+				function news_portal_render_timeline_block( $attributes ) {
+					return MysteryThemes_Toolkit_News_Portal_Blocks::render_timeline_block( $attributes );
 				}
 			}
 		}
